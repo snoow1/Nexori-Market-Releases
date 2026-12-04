@@ -62,14 +62,35 @@
         <div class="roadmap"><div><span>01</span><b>Обновление Market</b><small>Проверка версии самого клиента</small></div><div><span>02</span><b>Продукты Nexora</b><small>Установка после проверки подписи и хеша</small></div><div><span>03</span><b>Сторонние программы</b><small>Только при поддержке поставщика и с подтверждением</small></div></div>
       </section>
       <section class="page" id="page-account">
-        <div class="page-heading"><div><div class="eyebrow">NEXORA ACCOUNT</div><h1>Аккаунт и лицензии</h1><p>Покупки, доступ к продуктам и устройства будут собраны здесь.</p></div></div>
-        <div class="notice"><span>ⓘ</span><div><b>Сервер аккаунтов ещё не подключён</b><p>Это макет интерфейса. Регистрация, вход, лицензии и платежи станут активны после подключения защищённого API.</p></div></div>
+        <div class="page-heading"><div><div class="eyebrow">NEXORA ACCOUNT</div><h1>Аккаунт и лицензии</h1><p>Единый аккаунт Nexora для твоих продуктов и покупок.</p></div></div>
+        <div class="notice" id="account-notice" role="status" aria-live="polite"><span>ⓘ</span><div><b>Подключение к аккаунту</b><p>Войди или создай аккаунт Nexora.</p></div></div>
         <div class="account-grid">
-          <article class="account-panel"><div class="eyebrow">YOUR ACCOUNT</div><h2>Войти в Nexora</h2><p>Используй единый аккаунт Nexora для доступа к своим продуктам.</p><label>Email<input type="email" autocomplete="email" placeholder="name@example.com" disabled></label><label>Пароль<input type="password" autocomplete="current-password" placeholder="Пароль" disabled></label><button class="button primary" type="button" disabled>Войти — скоро</button><small>Регистрация и восстановление пароля появятся после подключения сервера.</small></article>
-          <article class="account-panel"><div class="eyebrow">YOUR ACCESS</div><h2>Лицензии</h2><div class="account-stat"><span>Активные лицензии</span><b>—</b></div><div class="account-stat"><span>Подключённые устройства</span><b>—</b></div><div class="account-stat"><span>История заказов</span><b>—</b></div><p class="account-muted">Проверка лицензий будет выполняться сервером. Демо-режим не выдаёт платный доступ.</p></article>
+          <form class="account-panel" id="account-form">
+            <div class="eyebrow">YOUR ACCOUNT</div><h2>Войти в Nexora</h2><p>Используй общий аккаунт Nexora. Для регистрации потребуется подтверждение почты.</p>
+            <label>Имя для профиля<input id="account-name" type="text" maxlength="60" autocomplete="name" placeholder="Как к тебе обращаться"></label>
+            <label>Email<input id="account-email" type="email" maxlength="254" required autocomplete="email" placeholder="name@example.com"></label>
+            <label>Пароль<input id="account-password" type="password" minlength="8" maxlength="128" required autocomplete="current-password" placeholder="Не менее 8 символов"></label>
+            <div class="account-actions"><button class="button primary" type="button" data-auth-action="login">Войти</button><button class="button secondary" type="button" data-auth-action="register">Создать аккаунт</button></div>
+            <small>Пароль отправляется напрямую в Supabase Auth по HTTPS. Market не сохраняет его.</small>
+          </form>
+          <article class="account-panel" id="account-session" hidden>
+            <div class="eyebrow">YOUR NEXORA PROFILE</div><h2 id="account-display-name">Аккаунт</h2><p id="account-user-email"></p>
+            <div class="account-stat"><span>Статус аккаунта</span><b id="account-user-status">—</b></div>
+            <div class="account-stat"><span>Роль</span><b id="account-user-role">—</b></div>
+            <button class="button secondary" id="account-logout" type="button">Выйти</button>
+            <p class="account-muted">Доступ к покупкам и лицензиям зависит от статуса аккаунта.</p>
+          </article>
         </div>
-        <div class="section-heading compact"><div><h2>Как будет работать покупка</h2><p>Без хранения банковских данных внутри приложения.</p></div></div>
-        <div class="roadmap"><div><span>01</span><b>Выбираешь продукт</b><small>Цена и состав заказа загружаются из каталога</small></div><div><span>02</span><b>Защищённая оплата</b><small>Оплата откроется на странице платёжного провайдера</small></div><div><span>03</span><b>Доступ в библиотеке</b><small>Сервер подтверждает оплату и выдаёт лицензию</small></div></div>
+        <div class="account-panel license-panel" id="license-panel" hidden>
+          <div class="section-heading compact"><div><h2>Мои лицензии</h2><p>Лицензии привязаны к твоему аккаунту.</p></div></div>
+          <div id="account-license-list" class="license-list"><p>Загрузка лицензий…</p></div>
+          <form id="license-activate-form" class="license-activate-form">
+            <label>Ключ продукта<input id="license-key" type="text" maxlength="128" autocomplete="off" placeholder="Введи полученный ключ" required></label>
+            <button class="button primary" type="submit">Активировать ключ</button>
+          </form>
+        </div>
+        <div class="section-heading compact"><div><h2>Покупки и оплата</h2><p>Подключим после проверки аккаунтов и лицензий.</p></div></div>
+        <div class="roadmap"><div><span>01</span><b>Выбираешь продукт</b><small>Цена и версия из каталога</small></div><div><span>02</span><b>Защищённая оплата</b><small>Через платёжную страницу провайдера</small></div><div><span>03</span><b>Доступ в библиотеке</b><small>После подтверждения оплаты сервером</small></div></div>
       </section>
       <section class="page" id="page-settings">
         <div class="page-heading"><div><div class="eyebrow">PREFERENCES</div><h1>Настройки</h1><p>Управляй внешним видом и локальными данными приложения.</p></div></div>
