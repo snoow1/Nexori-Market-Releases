@@ -89,7 +89,7 @@ test("Dynamic product cards and dialogs use the active locale", () => {
 
 test("Market API scaffold requires HTTPS and does not persist credentials", () => {
   const api = read("src/api-client.js");
-  assert.match(api, /https:\\\/\\\//);
+  assert.match(api, /https:/);\n  assert.match(api, /i\\.test\\(base\\)/);
   assert.match(api, /credentials: "include"/);
   assert.match(api, /cache: "no-store"/);
   assert.doesNotMatch(api, /localStorage|sessionStorage/);
@@ -99,7 +99,7 @@ test("Market API scaffold requires HTTPS and does not persist credentials", () =
 });
 
 test("Account UI is clearly marked as a disconnected scaffold", () => {
-  assert.match(html, /id="page-account"/);
+  assert.match(html, /id="page-account"/);\n  assert.match(html, /id="dialog-download"/);
   assert.match(html, /Сервер аккаунтов ещё не подключён/);
   assert.match(html, /disabled/);
 });
