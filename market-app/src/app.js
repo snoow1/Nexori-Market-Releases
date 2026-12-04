@@ -83,11 +83,11 @@ function renderProducts() {
 }
 
 function showPage(page) {
-  const allowed=["home","catalog","library","favorites","updates","settings"];
+  const allowed=["home","catalog","library","favorites","updates","account","settings"];
   state.page=allowed.includes(page)?page:"home";
   $$(".page").forEach(el=>el.classList.toggle("active",el.id==="page-"+state.page));
   $$(".nav-item[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===state.page));
-  const labels={home:"Главная",catalog:"Каталог",library:"Моя библиотека",favorites:"Избранное",updates:"Обновления",settings:"Настройки"};
+  const labels={home:"Главная",catalog:"Каталог",library:"Моя библиотека",favorites:"Избранное",updates:"Обновления",account:"Аккаунт и лицензии",settings:"Настройки"};
   $("#crumb").textContent=t(labels[state.page]);
 }
 
