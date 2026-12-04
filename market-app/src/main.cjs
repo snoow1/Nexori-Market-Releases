@@ -24,7 +24,12 @@ async function readState() {
 }
 
 ipcMain.handle("market:load-state", readState);
-ipcMain.handle("market:get-device-id", async () => (await readState()).deviceId);
+ipcMain.handle("market:get-device-id", async () => {
+  const current = await readState();
+  await fs.mkdir(app.getPath("userData"), { recursive: true });
+  await fs.writeFile(stateFile(), JSON.stringify(current, null, 2), "utf8");
+  return current.deviceId;
+});
 ipcMain.handle("market:save-auth-session", async (_event, session) => {
   if (!safeStorage.isEncryptionAvailable()) return false;
   if (!session || typeof session.access_token !== "string" || typeof session.refresh_token !== "string" || !Number.isFinite(session.expires_at)) return false;
