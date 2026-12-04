@@ -99,9 +99,18 @@ test("Market API scaffold requires HTTPS and does not persist credentials", () =
   assert.match(api, /updates/);
 });
 
-test("Account UI is clearly marked as a disconnected scaffold", () => {
+test("Account UI uses Supabase authentication and keeps commerce clearly pending", () => {
   assert.match(html, /id="page-account"/);
+  assert.match(html, /id="account-form"/);
+  assert.match(html, /id="account-session"/);
+  assert.match(html, /id="license-activate-form"/);
   assert.match(html, /id="dialog-download"/);
-  assert.match(html, /Сервер аккаунтов ещё не подключён/);
-  assert.match(html, /disabled/);
+  assert.match(html, /Покупки и оплата/);
+  assert.match(html, /Подключим после проверки аккаунтов и лицензий/);
+  assert.match(renderer, /window\.nexoriApi\.account\.signUp/);
+  assert.match(renderer, /window\.nexoriApi\.account\.signIn/);
+  assert.match(renderer, /window\.nexoriApi\.licenses\.activate/);
+  const api = read("src/api-client.js");
+  assert.match(api, /commerceConfigured/);
+  assert.match(api, /API_NOT_CONFIGURED/);
 });
