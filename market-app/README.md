@@ -3,7 +3,7 @@
 Windows desktop alpha for the Nexora ecosystem.
 
 ## Run locally
-- Install Node.js 22.12 or newer.
+- Install Node.js 24 or newer.
 - Open this folder in a terminal.
 - Run npm install.
 - Run npm start.
