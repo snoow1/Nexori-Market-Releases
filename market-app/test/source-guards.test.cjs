@@ -43,7 +43,7 @@ test("renderer escapes interpolated product text before inserting markup", () =>
 
 test("packaged app version matches the visible UI version", () => {
   assert.match(html, new RegExp("Nexori Market Desktop · Alpha " + pkg.version.replace(/\./g, "\\.")));
-  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);\n  assert.equal(pkg.devDependencies.electron, "45.6.1");\n  assert.equal(pkg.engines.node, ">=24.0.0");
 });
 
 test("Optimizer is not advertised as free or linked to private Actions artifacts", () => {
