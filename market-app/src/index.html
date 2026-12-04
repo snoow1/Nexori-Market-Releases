@@ -57,9 +57,9 @@
       </section>
       <section class="page" id="page-updates">
         <div class="page-heading"><div><div class="eyebrow">STAY UP TO DATE</div><h1>Обновления</h1><p>Следи за новыми версиями продуктов Nexori.</p></div></div>
-        <div class="update-card"><div class="update-icon">↻</div><div><b>Центр обновлений подготовлен</b><p>Проверка версий и безопасная установка обновлений подключатся вместе с серверным каталогом.</p><span class="soft-tag">СЕРВЕР ЕЩЁ НЕ ПОДКЛЮЧЁН</span></div></div>
+        <div class="update-card"><div class="update-icon">↻</div><div><b>Центр обновлений — макет</b><p>Здесь будут обновления Nexori Market и установленных продуктов Nexora. Сторонние программы смогут обновляться только при поддержке их разработчиков и проверке цифровой подписи.</p><span class="soft-tag">СЕРВЕР ЕЩЁ НЕ ПОДКЛЮЧЁН</span></div></div>
         <div class="section-heading compact"><div><h2>Что будет дальше</h2><p>Планируемые возможности клиента</p></div></div>
-        <div class="roadmap"><div><span>01</span><b>Проверка обновлений</b><small>По установленным приложениям</small></div><div><span>02</span><b>Установка в один клик</b><small>С проверкой подписи и версии</small></div><div><span>03</span><b>История версий</b><small>Изменения и откат при необходимости</small></div></div>
+        <div class="roadmap"><div><span>01</span><b>Обновление Market</b><small>Проверка версии самого клиента</small></div><div><span>02</span><b>Продукты Nexora</b><small>Установка после проверки подписи и хеша</small></div><div><span>03</span><b>Сторонние программы</b><small>Только при поддержке поставщика и с подтверждением</small></div></div>
       </section>
       <section class="page" id="page-account">
         <div class="page-heading"><div><div class="eyebrow">NEXORA ACCOUNT</div><h1>Аккаунт и лицензии</h1><p>Покупки, доступ к продуктам и устройства будут собраны здесь.</p></div></div>
@@ -73,9 +73,9 @@
       </section>
       <section class="page" id="page-settings">
         <div class="page-heading"><div><div class="eyebrow">PREFERENCES</div><h1>Настройки</h1><p>Управляй внешним видом и локальными данными приложения.</p></div></div>
-        <div class="settings-panel"><div class="setting-row"><div><b>Язык интерфейса</b><p>Автоматически определяется по языку системы.</p></div><span class="soft-tag" id="language-status">AUTO</span></div><div class="setting-row"><div><b>Внешний вид</b><p>Выбери оформление Nexori Market.</p></div><select id="theme-select" class="theme-select"><option value="nebula">Nebula — фиолетовая</option><option value="dark">Dark — нейтральная</option><option value="midnight">Midnight — синяя</option><option value="light">Light — светлая</option></select></div><div class="setting-row"><div><b>Локальная библиотека</b><p>Очистить сохранённые демо-продукты на этом компьютере.</p></div><button class="button danger" id="clear-library">Очистить библиотеку</button></div><div class="setting-row"><div><b>Версия приложения</b><p>Nexori Market Desktop · Alpha 0.1.2</p></div><span class="soft-tag">ALPHA</span></div></div>
+        <div class="settings-panel"><div class="setting-row"><div><b>Язык интерфейса</b><p>Автоматически определяется по языку системы.</p></div><span class="soft-tag" id="language-status">AUTO</span></div><div class="setting-row"><div><b>Внешний вид</b><p>Выбери оформление Nexori Market.</p></div><select id="theme-select" class="theme-select"><option value="nebula">Nebula — фиолетовая</option><option value="dark">Dark — нейтральная</option><option value="midnight">Midnight — синяя</option><option value="light">Light — светлая</option></select></div><div class="setting-row"><div><b>Локальная библиотека</b><p>Очистить сохранённые демо-продукты на этом компьютере.</p></div><button class="button danger" id="clear-library">Очистить библиотеку</button></div><div class="setting-row"><div><b>Версия приложения</b><p>Nexori Market Desktop · Alpha 0.1.3</p></div><span class="soft-tag">ALPHA</span></div></div>
       </section>
-      <footer class="footer"><span>© NEXORA · NEXORI MARKET</span><span>Локальная альфа · 0.1.2</span></footer>
+      <footer class="footer"><span>© NEXORA · NEXORI MARKET</span><span>Локальная альфа · 0.1.3</span></footer>
     </main>
   </div>
   <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title">
@@ -83,7 +83,7 @@
     <h2 id="dialog-title">Продукт</h2><p id="dialog-description" class="dialog-description"></p>
     <div class="dialog-grid"><div><small>Статус</small><b id="dialog-status"></b></div><div><small>Версия</small><b id="dialog-version"></b></div><div><small>Платформа</small><b id="dialog-platform"></b></div><div><small>Требования</small><b id="dialog-requirements"></b></div></div>
     <p class="dialog-demo-note" id="dialog-demo-note" hidden>Это демонстрационная карточка. Покупка и скачивание пока недоступны.</p>
-    <div class="dialog-actions"><button class="button secondary" type="button" data-close-dialog>Закрыть</button><button class="button primary" type="button" id="dialog-save" data-save="">+ В библиотеку</button></div>
+    <div class="dialog-actions"><button class="button secondary" type="button" data-close-dialog>Закрыть</button><button class="button secondary" type="button" id="dialog-download" disabled>Скачать — сервер не подключён</button><button class="button primary" type="button" id="dialog-save" data-save="">+ В библиотеку</button></div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="api-client.js"></script>
