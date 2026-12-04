@@ -6,6 +6,45 @@ const TEXT = {"Главная":["Home","Головна"],"Каталог":["Cata
   "Центр обновлений — макет":["Update center preview","Макет центру оновлень"],
   "Здесь будут обновления Nexori Market и установленных продуктов Nexora. Сторонние программы смогут обновляться только при поддержке их разработчиков и проверке цифровой подписи.":["Updates for Nexori Market and installed Nexora products will appear here. Third-party apps can only be updated when their developers support it and signature checks are available.","Тут будуть оновлення Nexori Market та встановлених продуктів Nexora. Сторонні програми можна буде оновлювати лише за підтримки їхніх розробників і з перевіркою цифрового підпису."]
 };
+  "Единый аккаунт Nexora для твоих продуктов и покупок.": ["One Nexora account for your products and purchases.","Єдиний обліковий запис Nexora для твоїх продуктів і покупок."],
+  "Подключение к аккаунту": ["Account connection","Підключення до облікового запису"],
+  "Войди или создай аккаунт Nexora.": ["Sign in or create a Nexora account.","Увійди або створи обліковий запис Nexora."],
+  "Имя для профиля": ["Profile name","Ім’я профілю"],
+  "Как к тебе обращаться": ["How should we address you?","Як до тебе звертатися"],
+  "Создать аккаунт": ["Create account","Створити обліковий запис"],
+  "Не менее 8 символов": ["At least 8 characters","Щонайменше 8 символів"],
+  "Пароль отправляется напрямую в Supabase Auth по HTTPS. Market не сохраняет его.": ["Your password is sent directly to Supabase Auth over HTTPS. Market does not store it.","Твій пароль надсилається безпосередньо до Supabase Auth через HTTPS. Market його не зберігає."],
+  "Статус аккаунта": ["Account status","Статус облікового запису"],
+  "Активен": ["Active","Активний"],
+  "Ожидает подтверждения почты": ["Waiting for email confirmation","Очікує підтвердження пошти"],
+  "Заблокирован": ["Blocked","Заблокований"],
+  "Пользователь": ["User","Користувач"],
+  "Редактор": ["Editor","Редактор"],
+  "Администратор": ["Administrator","Адміністратор"],
+  "Выйти": ["Sign out","Вийти"],
+  "Доступ к покупкам и лицензиям зависит от статуса аккаунта.": ["Access to purchases and licenses depends on account status.","Доступ до покупок і ліцензій залежить від статусу облікового запису."],
+  "Мои лицензии": ["My licenses","Мої ліцензії"],
+  "Лицензии привязаны к твоему аккаунту.": ["Licenses are linked to your account.","Ліцензії прив’язані до твого облікового запису."],
+  "Загрузка лицензий…": ["Loading licenses…","Завантаження ліцензій…"],
+  "Ключ продукта": ["Product key","Ключ продукту"],
+  "Введи полученный ключ": ["Enter your key","Введи отриманий ключ"],
+  "Активировать ключ": ["Activate key","Активувати ключ"],
+  "Покупки и оплата": ["Purchases and payments","Покупки та оплата"],
+  "Подключим после проверки аккаунтов и лицензий.": ["We'll connect this after account and license testing.","Підключимо це після перевірки облікових записів і ліцензій."],
+  "Почта подтверждена": ["Email confirmed","Пошту підтверджено"],
+  "Подтверди email по ссылке из письма, затем войди снова.": ["Confirm your email using the link we sent, then sign in again.","Підтвердь email за посиланням із листа, а потім увійди знову."],
+  "Аккаунт ожидает одобрения.": ["Your account is awaiting approval.","Обліковий запис очікує схвалення."],
+  "Аккаунт заблокирован. Обратись в поддержку Nexora.": ["This account is blocked. Contact Nexora support.","Цей обліковий запис заблоковано. Звернися до підтримки Nexora."],
+  "Подтверждение почты отправлено. Проверь входящие и папку «Спам».": ["Confirmation email sent. Check your inbox and spam folder.","Лист для підтвердження надіслано. Перевір вхідні та папку «Спам»."],
+  "Аккаунт создан. Теперь подтверди почту и войди.": ["Account created. Confirm your email, then sign in.","Обліковий запис створено. Підтвердь пошту, а потім увійди."],
+  "Вход выполнен.": ["Signed in successfully.","Вхід виконано."],
+  "Вы вышли из аккаунта.": ["You have signed out.","Ти вийшов з облікового запису."],
+  "Ключ активирован.": ["License key activated.","Ключ ліцензії активовано."],
+  "Пока нет активированных лицензий.": ["No activated licenses yet.","Поки немає активованих ліцензій."],
+  "Лицензия активна": ["License active","Ліцензія активна"],
+  "Устройство": ["Device","Пристрій"],
+  "Активна": ["Active","Активна"],
+  "Не удалось подключиться. Проверь интернет и настройки Supabase.": ["Connection failed. Check your internet and Supabase settings.","Не вдалося підключитися. Перевір інтернет і налаштування Supabase."],
 const SUPPORTED_LANGUAGES = new Set(["ru", "uk", "en"]);
 const requestedLanguage = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
 const detectedLanguage = requestedLanguage.toLowerCase().split("-")[0];
@@ -126,7 +165,80 @@ function openDetails(id) {
   $("#product-dialog").showModal();
 }
 
+function setAccountNotice(message, kind="info") {
+  const el=$("#account-notice");
+  if(!el) return;
+  el.dataset.kind=kind;
+  el.querySelector("b").textContent=kind==="error"?"Ошибка":kind==="success"?"Готово":"Аккаунт Nexora";
+  el.querySelector("p").textContent=message;
+}
+function renderLicenseRows(licenses) {
+  const target=$("#account-license-list");
+  if(!licenses.length){target.innerHTML='<p>'+escapeHtml(t("Пока нет активированных лицензий."))+'</p>';return;}
+  target.innerHTML=licenses.map(item=>'<div class="license-row"><div><b>'+escapeHtml(item.product_id)+'</b><small>'+escapeHtml(t("Лицензия активна"))+'</small></div><span>'+escapeHtml(String(item.activation_count||0))+' / '+escapeHtml(String(item.max_devices||1))+'</span></div>').join("");
+}
+async function renderAccount() {
+  const form=$("#account-form"), panel=$("#account-session"), licensesPanel=$("#license-panel");
+  try {
+    const user=await window.nexoriApi.account.me();
+    if(!user){
+      form.hidden=false;panel.hidden=true;licensesPanel.hidden=true;
+      setAccountNotice("Войди или создай аккаунт Nexora.");
+      return;
+    }
+    form.hidden=true;panel.hidden=false;
+    $("#account-display-name").textContent=user.display_name||user.email||"Nexora";
+    $("#account-user-email").textContent=user.email||"";
+    const status=user.status==="approved"?t("Активен"):user.status==="blocked"?t("Заблокирован"):t("Ожидает подтверждения почты");
+    const role=user.role==="admin"?t("Администратор"):user.role==="editor"?t("Редактор"):t("Пользователь");
+    $("#account-user-status").textContent=status;
+    $("#account-user-role").textContent=role;
+    if(user.status!=="approved"){
+      licensesPanel.hidden=true;
+      setAccountNotice(user.status==="blocked"?t("Аккаунт заблокирован. Обратись в поддержку Nexora."):t("Подтверди email по ссылке из письма, затем войди снова."), "error");
+      return;
+    }
+    licensesPanel.hidden=false;
+    try {
+      const list=await window.nexoriApi.licenses.list();
+      renderLicenseRows(list);
+      setAccountNotice("Вход выполнен.", "success");
+    } catch(error) {
+      renderLicenseRows([]);
+      setAccountNotice(error.message||"Лицензии пока недоступны. Примените миграцию Supabase.", "error");
+    }
+  } catch(error) {
+    form.hidden=false;panel.hidden=true;licensesPanel.hidden=true;
+    setAccountNotice(error.message||t("Не удалось подключиться. Проверь интернет и настройки Supabase."), "error");
+  }
+}
+async function handleAuth(action) {
+  const buttons=$("[data-auth-action]");
+  buttons.forEach(button=>button.disabled=true);
+  const email=$("#account-email").value.trim();
+  const password=$("#account-password").value;
+  const displayName=$("#account-name").value.trim();
+  try {
+    if(!email||!password) throw new Error("Укажи email и пароль.");
+    if(action==="register"){
+      const result=await window.nexoriApi.account.signUp({email,password,displayName});
+      $("#account-password").value="";
+      setAccountNotice(t("Подтверждение почты отправлено. Проверь входящие и папку «Спам»."), "success");
+      if(!result.needsEmailConfirmation) await renderAccount();
+    } else {
+      await window.nexoriApi.account.signIn({email,password});
+      $("#account-password").value="";
+      await renderAccount();
+    }
+  } catch(error) {
+    setAccountNotice(error.message||"Не удалось выполнить запрос.", "error");
+  } finally { buttons.forEach(button=>button.disabled=false); }
+}
+
 document.addEventListener("click", event=>{
+  const auth=event.target.closest("[data-auth-action]");
+  if(auth){handleAuth(auth.dataset.authAction);return;}
+  if(event.target.closest("#account-logout")){window.nexoriApi.account.signOut().then(()=>renderAccount());return;}
   const details=event.target.closest("[data-details]");
   if(details){openDetails(details.dataset.details);return;}
   const nav=event.target.closest("[data-page]");
@@ -162,6 +274,20 @@ document.addEventListener("click", event=>{
   }
 });
 
+$("#account-form").addEventListener("submit",event=>event.preventDefault());
+$("#license-activate-form").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const input=$("#license-key"), button=event.submitter;
+  if(button)button.disabled=true;
+  try {
+    const deviceId=await window.nexoriMarket.getDeviceId();
+    await window.nexoriApi.licenses.activate(input.value,deviceId);
+    input.value="";
+    setAccountNotice(t("Ключ активирован."),"success");
+    await renderAccount();
+  } catch(error) { setAccountNotice(error.message||"Не удалось активировать ключ.","error"); }
+  finally { if(button)button.disabled=false; }
+});
 $("#search").addEventListener("input",event=>{state.query=event.target.value;renderProducts();});
 $("#theme-select").addEventListener("change",event=>setTheme(event.target.value));
 $("#clear-library").addEventListener("click",()=>{
@@ -187,5 +313,6 @@ async function init(){
   document.documentElement.dataset.theme=state.theme;
   $("#theme-select").value=state.theme;
   renderProducts();
+  await renderAccount();
 }
 init();
