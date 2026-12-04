@@ -1,0 +1,76 @@
+name: Build and publish Nexori Market for Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "market-app/**"
+      - ".github/workflows/build-market.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        working-directory: market-app
+        run: npm install
+      - name: Validate JavaScript
+        working-directory: market-app
+        shell: pwsh
+        run: |
+          node --check src/main.cjs
+          node --check src/preload.cjs
+          node --check src/app.js
+      - name: Run source guard tests
+        working-directory: market-app
+        run: npm test
+      - name: Build Windows installer and portable ZIP
+        working-directory: market-app
+        run: npm run build:win
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem market-app/dist -File | Get-FileHash -Algorithm SHA256 | ForEach-Object {
+            "$($_.Hash)  $(Split-Path $_.Path -Leaf)"
+          } | Set-Content market-app/dist/SHA256SUMS.txt
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexori-Market-Windows-0.1.2
+          path: |
+            market-app/dist/*.exe
+            market-app/dist/*.zip
+            market-app/dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 90
+      - name: Publish public alpha release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: market-alpha-0.1.2
+          target_commitish: main
+          name: Nexori Market 0.1.2 — Public Alpha
+          body: |
+            Public Windows alpha build of Nexori Market.
+
+            Includes local catalog, search and filters, product details, favorites, local library, four themes and automatic interface language detection (Russian, Ukrainian, English).
+
+            This is a pre-release for testing. Purchases, accounts, product downloads, license verification and automatic app updates are not connected yet. The binaries are not code-signed, so Windows may show an unknown-publisher warning. Download only from this official release page.
+          prerelease: true
+          make_latest: false
+          files: |
+            market-app/dist/*.exe
+            market-app/dist/*.zip
+            market-app/dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
