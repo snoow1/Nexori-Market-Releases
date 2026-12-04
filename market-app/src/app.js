@@ -4,8 +4,7 @@ const TEXT = {"Главная":["Home","Головна"],"Каталог":["Cata
   "Это макет интерфейса. Регистрация, вход, лицензии и платежи станут активны после подключения защищённого API.":["This is an interface preview. Registration, sign-in, licenses and payments will be enabled after a secure API is connected.","Це макет інтерфейсу. Реєстрація, вхід, ліцензії та платежі запрацюють після підключення захищеного API."],
   "Аккаунт и лицензии":["Account & licenses","Обліковий запис і ліцензії"],
   "Центр обновлений — макет":["Update center preview","Макет центру оновлень"],
-  "Здесь будут обновления Nexori Market и установленных продуктов Nexora. Сторонние программы смогут обновляться только при поддержке их разработчиков и проверке цифровой подписи.":["Updates for Nexori Market and installed Nexora products will appear here. Third-party apps can only be updated when their developers support it and signature checks are available.","Тут будуть оновлення Nexori Market та встановлених продуктів Nexora. Сторонні програми можна буде оновлювати лише за підтримки їхніх розробників і з перевіркою цифрового підпису."]
-};
+  "Здесь будут обновления Nexori Market и установленных продуктов Nexora. Сторонние программы смогут обновляться только при поддержке их разработчиков и проверке цифровой подписи.":["Updates for Nexori Market and installed Nexora products will appear here. Third-party apps can only be updated when their developers support it and signature checks are available.","Тут будуть оновлення Nexori Market та встановлених продуктів Nexora. Сторонні програми можна буде оновлювати лише за підтримки їхніх розробників і з перевіркою цифрового підпису."],
   "Единый аккаунт Nexora для твоих продуктов и покупок.": ["One Nexora account for your products and purchases.","Єдиний обліковий запис Nexora для твоїх продуктів і покупок."],
   "Подключение к аккаунту": ["Account connection","Підключення до облікового запису"],
   "Войди или создай аккаунт Nexora.": ["Sign in or create a Nexora account.","Увійди або створи обліковий запис Nexora."],
@@ -45,6 +44,8 @@ const TEXT = {"Главная":["Home","Головна"],"Каталог":["Cata
   "Устройство": ["Device","Пристрій"],
   "Активна": ["Active","Активна"],
   "Не удалось подключиться. Проверь интернет и настройки Supabase.": ["Connection failed. Check your internet and Supabase settings.","Не вдалося підключитися. Перевір інтернет і налаштування Supabase."],
+};
+
 const SUPPORTED_LANGUAGES = new Set(["ru", "uk", "en"]);
 const requestedLanguage = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
 const detectedLanguage = requestedLanguage.toLowerCase().split("-")[0];
