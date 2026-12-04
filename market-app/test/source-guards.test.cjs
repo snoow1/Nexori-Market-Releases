@@ -91,7 +91,7 @@ test("Market API scaffold requires HTTPS and does not persist credentials", () =
   const api = read("src/api-client.js");
   assert.match(api, /https:/);
   assert.match(api, /i\.test\(base\)/);
-  assert.match(api, /credentials: "include"/);
+  assert.match(api, /credentials: "omit"/);
   assert.match(api, /cache: "no-store"/);
   assert.doesNotMatch(api, /localStorage|sessionStorage/);
   assert.match(api, /checkout/);
