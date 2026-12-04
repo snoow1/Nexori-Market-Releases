@@ -38,7 +38,7 @@ test("local state is bounded and themes are allowlisted", () => {
 
 test("renderer escapes interpolated product text before inserting markup", () => {
   assert.match(renderer, /const escapeHtml\s*=\s*value\s*=>\s*String\(value\)\.replace/);
-  assert.match(renderer, /escapeHtml\(product\.(category|name|description|platform|price|mark|typeLabel)\)/);
+  assert.match(renderer, /escapeHtml\(t\(product\.(category|name|description|platform|price|mark|typeLabel)\)\)/);
 });
 
 test("packaged app version matches the visible UI version", () => {
