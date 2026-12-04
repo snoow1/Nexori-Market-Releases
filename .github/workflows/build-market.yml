@@ -50,7 +50,7 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Nexori-Market-Windows-0.1.2
+          name: Nexori-Market-Windows-0.1.3
           path: |
             market-app/dist/*.exe
             market-app/dist/*.zip
@@ -60,9 +60,9 @@ jobs:
       - name: Publish public alpha release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: market-alpha-0.1.2
+          tag_name: market-alpha-0.1.3
           target_commitish: main
-          name: Nexori Market 0.1.2 — Public Alpha
+          name: Nexori Market 0.1.3 — Public Alpha
           body: |
             Public Windows alpha build of Nexori Market.
 
