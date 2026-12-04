@@ -2,7 +2,7 @@ name: Build and publish Nexori Market for Windows
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/market-commerce-api-foundation]
     paths:
       - "market-app/**"
       - ".github/workflows/build-market.yml"
@@ -59,6 +59,7 @@ jobs:
           if-no-files-found: error
           retention-days: 90
       - name: Publish public alpha release
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: market-alpha-0.1.3
