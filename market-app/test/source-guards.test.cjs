@@ -69,14 +69,16 @@ test("Market offers four local themes without remote dependencies", () => {
   assert.match(main, /new Set\(\["nebula", "dark", "midnight", "light"\]\)/);
 });
 
-\ntest("Market detects system language and supports Russian, Ukrainian and English", () => {
+
+test("Market detects system language and supports Russian, Ukrainian and English", () => {
   assert.match(renderer, /navigator\.languages/);
   assert.match(renderer, /navigator\.language/);
   assert.match(renderer, /SUPPORTED_LANGUAGES = new Set\(\["ru", "uk", "en"\]\)/);
   assert.match(renderer, /document\.documentElement\.lang = currentLanguage/);
   assert.match(html, /id="language-status"/);
 });
-\ntest("Dynamic product cards and dialogs use the active locale", () => {
+
+test("Dynamic product cards and dialogs use the active locale", () => {
   assert.match(renderer, /escapeHtml\(t\(product\.name\)\)/);
   assert.match(renderer, /textContent=t\(product\.details\)/);
   assert.match(renderer, /function applyTranslations/);
