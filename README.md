@@ -3,7 +3,7 @@
 This is the public download/build repository for Nexori Market Desktop.
 
 ## Download
-Open the [Actions tab](https://github.com/snoow1/Nexori-Market-Releases/actions) and download the latest successful **Nexori-Market-Windows** artifact. Public repository artifacts can be downloaded by anyone while they are retained by GitHub.
+Open the [latest public alpha release](https://github.com/snoow1/Nexori-Market-Releases/releases/latest) and download the Windows installer (`.exe`) or portable archive (`.zip`). The release also includes SHA-256 checksums.
 
 ## Important
 This is an early testing build, not a production release. Demo catalog cards are not real offers. Account sign-in, purchases, payment processing, product downloads, license validation and automatic app updates are not implemented yet.
