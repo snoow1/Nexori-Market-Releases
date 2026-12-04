@@ -19,6 +19,7 @@
         <button class="nav-item" data-page="library"><span>◇</span> Моя библиотека <i id="library-count">0</i></button>
         <button class="nav-item" data-page="favorites"><span>♡</span> Избранное <i id="favorites-count">0</i></button>
         <button class="nav-item" data-page="updates"><span>↻</span> Обновления</button>
+        <button class="nav-item" data-page="account"><span>◎</span> Аккаунт и лицензии</button>
         <button class="nav-item" data-open-website><span>↗</span> Сайт Nexora</button>
       </nav>
       <div class="sidebar-bottom">
@@ -60,6 +61,16 @@
         <div class="section-heading compact"><div><h2>Что будет дальше</h2><p>Планируемые возможности клиента</p></div></div>
         <div class="roadmap"><div><span>01</span><b>Проверка обновлений</b><small>По установленным приложениям</small></div><div><span>02</span><b>Установка в один клик</b><small>С проверкой подписи и версии</small></div><div><span>03</span><b>История версий</b><small>Изменения и откат при необходимости</small></div></div>
       </section>
+      <section class="page" id="page-account">
+        <div class="page-heading"><div><div class="eyebrow">NEXORA ACCOUNT</div><h1>Аккаунт и лицензии</h1><p>Покупки, доступ к продуктам и устройства будут собраны здесь.</p></div></div>
+        <div class="notice"><span>ⓘ</span><div><b>Сервер аккаунтов ещё не подключён</b><p>Это макет интерфейса. Регистрация, вход, лицензии и платежи станут активны после подключения защищённого API.</p></div></div>
+        <div class="account-grid">
+          <article class="account-panel"><div class="eyebrow">YOUR ACCOUNT</div><h2>Войти в Nexora</h2><p>Используй единый аккаунт Nexora для доступа к своим продуктам.</p><label>Email<input type="email" autocomplete="email" placeholder="name@example.com" disabled></label><label>Пароль<input type="password" autocomplete="current-password" placeholder="Пароль" disabled></label><button class="button primary" type="button" disabled>Войти — скоро</button><small>Регистрация и восстановление пароля появятся после подключения сервера.</small></article>
+          <article class="account-panel"><div class="eyebrow">YOUR ACCESS</div><h2>Лицензии</h2><div class="account-stat"><span>Активные лицензии</span><b>—</b></div><div class="account-stat"><span>Подключённые устройства</span><b>—</b></div><div class="account-stat"><span>История заказов</span><b>—</b></div><p class="account-muted">Проверка лицензий будет выполняться сервером. Демо-режим не выдаёт платный доступ.</p></article>
+        </div>
+        <div class="section-heading compact"><div><h2>Как будет работать покупка</h2><p>Без хранения банковских данных внутри приложения.</p></div></div>
+        <div class="roadmap"><div><span>01</span><b>Выбираешь продукт</b><small>Цена и состав заказа загружаются из каталога</small></div><div><span>02</span><b>Защищённая оплата</b><small>Оплата откроется на странице платёжного провайдера</small></div><div><span>03</span><b>Доступ в библиотеке</b><small>Сервер подтверждает оплату и выдаёт лицензию</small></div></div>
+      </section>
       <section class="page" id="page-settings">
         <div class="page-heading"><div><div class="eyebrow">PREFERENCES</div><h1>Настройки</h1><p>Управляй внешним видом и локальными данными приложения.</p></div></div>
         <div class="settings-panel"><div class="setting-row"><div><b>Язык интерфейса</b><p>Автоматически определяется по языку системы.</p></div><span class="soft-tag" id="language-status">AUTO</span></div><div class="setting-row"><div><b>Внешний вид</b><p>Выбери оформление Nexori Market.</p></div><select id="theme-select" class="theme-select"><option value="nebula">Nebula — фиолетовая</option><option value="dark">Dark — нейтральная</option><option value="midnight">Midnight — синяя</option><option value="light">Light — светлая</option></select></div><div class="setting-row"><div><b>Локальная библиотека</b><p>Очистить сохранённые демо-продукты на этом компьютере.</p></div><button class="button danger" id="clear-library">Очистить библиотеку</button></div><div class="setting-row"><div><b>Версия приложения</b><p>Nexori Market Desktop · Alpha 0.1.2</p></div><span class="soft-tag">ALPHA</span></div></div>
@@ -75,6 +86,7 @@
     <div class="dialog-actions"><button class="button secondary" type="button" data-close-dialog>Закрыть</button><button class="button primary" type="button" id="dialog-save" data-save="">+ В библиотеку</button></div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="api-client.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
