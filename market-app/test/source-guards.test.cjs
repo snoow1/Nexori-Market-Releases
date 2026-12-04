@@ -55,7 +55,7 @@ test("Optimizer is not advertised as free or linked to private Actions artifacts
 
 test("renderer does not load remote scripts", () => {
   const scripts = [...html.matchAll(/<script\b[^>]*src=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
-  assert.deepEqual(scripts, ["app.js"]);
+  assert.deepEqual(scripts, ["api-client.js", "app.js"]);
 });
 
 test("Market includes a product detail dialog and favorites page", () => {
@@ -84,4 +84,24 @@ test("Dynamic product cards and dialogs use the active locale", () => {
   assert.match(renderer, /escapeHtml\(t\(product\.name\)\)/);
   assert.match(renderer, /textContent=t\(product\.details\)/);
   assert.match(renderer, /function applyTranslations/);
+});
+
+
+test("Market API scaffold requires HTTPS and does not persist credentials", () => {
+  const api = read("src/api-client.js");
+  assert.match(api, /https:/);
+  assert.match(api, /i\.test\(base\)/);
+  assert.match(api, /credentials: "include"/);
+  assert.match(api, /cache: "no-store"/);
+  assert.doesNotMatch(api, /localStorage|sessionStorage/);
+  assert.match(api, /checkout/);
+  assert.match(api, /licenses/);
+  assert.match(api, /updates/);
+});
+
+test("Account UI is clearly marked as a disconnected scaffold", () => {
+  assert.match(html, /id="page-account"/);
+  assert.match(html, /id="dialog-download"/);
+  assert.match(html, /Сервер аккаунтов ещё не подключён/);
+  assert.match(html, /disabled/);
 });
